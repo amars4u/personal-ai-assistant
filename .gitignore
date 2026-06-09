@@ -1,0 +1,28 @@
+# Data directory - local only, never commit
+data/
+*.db
+*.db-journal
+chromadb/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Secrets
+.env
+config/settings.yaml

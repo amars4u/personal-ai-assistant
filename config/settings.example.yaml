@@ -1,0 +1,86 @@
+# Amars AI Assistant - Configuration
+# Copy this file to settings.yaml and customize
+
+# General
+assistant_name: "Amar's AI Assistant"
+log_level: INFO
+
+# Observation Settings
+observer:
+  enabled: true
+  poll_interval_seconds: 5          # How often to capture active window
+  file_watch_directories:           # Directories to monitor for file changes
+    - "C:\\Users\\amarsingh\\source\\repos\\WIC360"
+  git_watch_directories:            # Git repos to monitor
+    - "C:\\Users\\amarsingh\\source\\repos\\WIC360"
+  clipboard_monitoring: false       # Set true to enable clipboard tracking
+  
+  # Privacy: apps to IGNORE (never record activity from these)
+  blocked_apps:
+    - "1Password"
+    - "KeePass"
+    - "LastPass"
+    - "Windows Security"
+  
+  # Privacy: window title patterns to redact
+  redact_patterns:
+    - "password"
+    - "secret"
+    - "token"
+    - "credential"
+
+# Storage
+storage:
+  database_path: "data/activities.db"
+  vector_db_path: "data/chromadb"
+  retention_days: 90                # Auto-purge data older than this
+
+# LLM Configuration
+llm:
+  # Primary provider for complex reasoning
+  primary:
+    provider: "azure_openai"        # azure_openai | openai | ollama
+    model: "gpt-4o"
+    api_key_env: "AZURE_OPENAI_API_KEY"
+    endpoint_env: "AZURE_OPENAI_ENDPOINT"
+  
+  # Local provider for classification (privacy-sensitive, zero cost)
+  local:
+    provider: "ollama"
+    model: "llama3.1:8b"
+    base_url: "http://localhost:11434"
+  
+  # Embeddings
+  embeddings:
+    provider: "ollama"              # ollama for local, openai for cloud
+    model: "nomic-embed-text"
+
+# Learning Engine
+learning:
+  min_activities_for_analysis: 50   # Minimum activities before pattern detection
+  analysis_schedule: "weekly"       # daily | weekly
+  analysis_day: "friday"            # Day of week for weekly analysis
+  analysis_time: "17:00"            # Time to run analysis
+
+# Recommender
+recommender:
+  min_confidence: 0.7               # Minimum confidence to surface a recommendation
+  max_recommendations: 5            # Max recommendations per analysis cycle
+
+# Agent Execution
+agents:
+  max_concurrent: 3                 # Max agents running simultaneously
+  default_approval_tier: 2          # 1=auto, 2=approve-once, 3=always-approve
+  
+  # Tier overrides by action type
+  tier_overrides:
+    generate_summary: 1             # Auto-execute summaries
+    create_pr: 3                    # Always require approval for PRs
+    send_email: 3                   # Always require approval for emails
+    modify_files: 2                 # Approve once for file modifications
+
+# Notifications
+notifications:
+  system_tray: true
+  toast_notifications: true
+  daily_digest: false
